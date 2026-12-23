@@ -199,36 +199,40 @@ footer h2 span{color:var(--grk)}
 .margalla,#signature .w{position:relative}
 .sky{--ink:#fffaf0;--top:#1d1310;--low:#4d3021;--far:#53392a;--near:#39261e;--night:1;position:relative;overflow:hidden;text-align:center;color:var(--ink);background:linear-gradient(var(--top),var(--low) 88%)}
 .skyStars{position:absolute;inset:0 0 auto;width:100%;height:62%;opacity:var(--night)}
-.skyArc{position:absolute;z-index:2;top:36px;left:50%;width:min(86%,1420px);height:172px;margin:0;padding:0;border:0;transform:translateX(-50%);pointer-events:none}
-.skyArc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.skyStop{position:absolute;margin:0;width:76px;height:66px;transform:translate(-50%,-22px);pointer-events:auto;cursor:pointer;color:inherit;font:600 14px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none}
-.skyStop:before{content:"";position:absolute;left:50%;top:22px;width:10px;height:10px;margin:-5px;border-radius:50%;background:currentColor;transition:scale .2s}
-.skyStop:hover:before{scale:1.5}
-.skyStop span{position:absolute;left:0;right:0;top:54px;transition:opacity .2s}
+/* A Chitral footbridge: drive the jeep across it to choose a consultation time. */
+.bridge{position:relative;height:212px;margin-top:2px}
+.bridgeLand{position:absolute;inset:auto 0 0;width:100%;height:206px;display:block}
+.bridgeLand .far{fill:var(--far);opacity:.55}.bridgeLand .snow{fill:#fffaf0;opacity:.8}.bridgeLand .near{fill:var(--far)}
+.skyArc{--sag:30px;position:absolute;z-index:2;top:98px;left:50%;width:min(72%,1080px);height:var(--sag);margin:0;padding:0;border:0;min-width:0;transform:translateX(-50%)}
+.skyArc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.skyArc>svg *{vector-effect:non-scaling-stroke}
+.skyArc .cliff{fill:var(--near);stroke:#2b1c17;stroke-width:3}.skyArc .rope{stroke:var(--ink);stroke-width:3}.skyArc .hang{stroke:var(--ink);stroke-width:1.5;opacity:.65}
+.skyStop{position:absolute;margin:0;width:74px;height:62px;transform:translate(-50%,-16px);cursor:pointer;color:#2b1c17;font:600 14px/1 Inter,sans-serif;letter-spacing:0;text-transform:none}
+.skyStop:before{content:"";position:absolute;left:50%;top:18px;height:14px;border-left:2px solid var(--ink)}
+.skyStop span{position:absolute;left:50%;top:31px;transform:translateX(-50%);padding:7px 10px 6px;border:2px solid #2b1c17;border-radius:4px 12px 4px 4px;background:#fffaf0;white-space:nowrap;transition:background .2s}
+.skyStop:hover span{background:#fff669}
+.skyStop:has(:checked) span{background:#2b1c17;color:#fff669;border-color:#fff669}
 .skyStop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
-.skySun{position:absolute;width:62px;height:62px;margin:-31px;pointer-events:auto;cursor:grab;touch-action:none;border-radius:50%}
+.skySun{position:absolute;width:104px;height:66px;margin:-66px 0 0 -52px;transform-origin:50% 100%;cursor:grab;touch-action:none}
 .skySun:active{cursor:grabbing}.skySun svg{display:block;width:100%;height:100%;overflow:visible}
-.skyArc:has(:focus-visible) .skySun{outline:3px solid #254b83;outline-offset:5px}
-.skyWords{position:relative;z-index:3;padding-top:94px;pointer-events:none}.skyWords a{pointer-events:auto}
-#signature .sky h2{margin:0;color:inherit;font:600 clamp(40px,4.4vw,70px)/1 Teko,Impact,"Arial Narrow",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+.skySun .face{transform-box:view-box;transform-origin:0 0;transition:transform .15s}
+.skyArc:has(:focus-visible) .skySun{outline:3px solid #254b83;outline-offset:3px;border-radius:8px}
+.skyWords{position:relative;z-index:3;padding:30px 16px 0}
+#signature .sky h2{margin:0;color:inherit;font:600 clamp(38px,4vw,62px)/1 Teko,Impact,"Arial Narrow",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
 #signature .sky h2 span{white-space:nowrap;color:var(--pop,#fff669)}
-.skyWords p{margin:4px 0 10px;font:500 16px/1.5 Inter,sans-serif}
+.skyWords p{margin:2px 0 8px;font:500 16px/1.5 Inter,sans-serif}
 .skyWords time{text-transform:uppercase;font-weight:700}
 .signActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 26px}
 .signActions a{color:inherit;font:600 16px/1.3 Inter,sans-serif;text-underline-offset:6px;padding:12px 0}
 .signActions a:hover{text-decoration-thickness:3px}
 .signActions .skyBook{min-width:170px;padding:12px 22px;background:#2b1c17;color:#fff669;text-decoration:none;border:2px solid #fff669;border-radius:6px 28px 6px 6px;transition:border-radius .25s}
 .signActions .skyBook:hover{border-radius:28px 6px 6px 6px}
-.sky .margalla{z-index:1;margin-top:4px;height:auto;aspect-ratio:1440/146;pointer-events:none}
-.sky .farRidge{fill:var(--far)}.sky .nearRidge{fill:var(--near);stroke:none}.sky .cityGlow{opacity:var(--night)}
-@media(max-width:1250px){
-.skyArc{top:34px;height:72px}.skyWords{padding-top:160px}
-.skySun{width:58px;height:58px;margin:-29px}.skyStop span{top:54px}
-#signature .sky h2{font-size:clamp(35px,6vw,60px)}}
-@media(max-width:540px){
-.skyArc{top:32px;height:48px;width:82%}.skyWords{padding:134px 16px 0}
-.skyStop{width:50px}.skyStop span{top:49px;font-size:12px}.skySun{width:50px;height:50px;margin:-25px}
-.skyWords p{font-size:15px}.sky .margalla{margin-top:8px}}
+@media(max-width:700px){
+.bridge{height:176px}.bridgeLand{height:166px}
+.skyArc{--sag:20px;top:80px;width:78%}
+.skyStop{width:48px}.skyStop span{font-size:11px;padding:6px 5px 5px;border-radius:3px 8px 3px 3px}
+.skySun{width:76px;height:48px;margin:-48px 0 0 -38px}
+.skyWords{padding-top:26px}.skyWords p{font-size:15px}#signature .sky h2{font-size:min(8.2vw,40px)}}
 .margalla{display:block;width:100%}
 #signature .fcols{grid-template-columns:2fr 1fr 1fr;padding:12px 0 18px;gap:36px}
 #signature h4{font:600 27px/1 Teko,sans-serif;letter-spacing:0;margin-bottom:7px}
@@ -664,9 +668,15 @@ i.ok{background:var(--gr);color:#24170f}i.pr{background:rgba(255,91,79,.18);colo
 }
 @media(max-width:370px){.tr{gap:5px!important;right:4px}.tr .talk{padding:0 12px;gap:6px}.tr .talk svg{display:none}}
 @media(max-width:380px){.frontBook{font-size:13px;padding:13px 10px}.frontBook span{display:none}.frontLinks a{width:34px;height:34px}}
-#consultation{position:relative;overflow:hidden;background:#fff669;color:#2b1c17;color-scheme:light;padding:0;scroll-margin-top:18px}
+#consultation{position:relative;overflow:hidden;background:#fffaf0;color:#2b1c17;color-scheme:light;padding:0;scroll-margin-top:18px}
 .foldRidge{position:absolute;left:0;bottom:0;width:100%;height:46%;display:block}
 .foldStage{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%;align-items:end}
+/* Cream section whose hills take the colour of the footer sky below, so the two join without a line. */
+#consultation .foldRidge{bottom:-1px;height:clamp(84px,8vw,130px)}
+#consultation .foldRidge path{fill:var(--skyTop,#fff669)}#consultation .foldRidge path+path{fill:none}
+#consultation .foldNote select:hover{background-color:#fff66959}
+@media(min-width:801px){#consultation .foldText{padding-bottom:clamp(88px,8.4vw,136px)}}
+#consultation .foldScene{aspect-ratio:640/652}
 .foldText{align-self:center;padding:32px 0}
 #callHeading{color:inherit;font:600 clamp(38px,3.7vw,58px)/1 Teko,Impact,"Arial Narrow",sans-serif;margin:0 0 18px;text-wrap:balance}
 .foldNote{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0 24px;font:500 17px/1.4 Inter,sans-serif;margin:0;max-width:680px}
@@ -964,49 +974,53 @@ i.ok{background:var(--gr);color:#24170f}i.pr{background:rgba(255,91,79,.18);colo
 #portals .gateHead{display:flex;align-items:end;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;margin-bottom:6px}
 #portals #portalTitle{font:600 clamp(38px,3.7vw,58px)/1 Teko,Impact,"Arial Narrow",sans-serif;letter-spacing:0;margin:0}
 .gateHead p{margin:4px 0 0;font:400 16px/1.5 Inter,sans-serif}
-.gateFind{flex:0 1 330px;margin:0;font:500 14px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.gateFind{flex:0 1 290px;margin:0;font:500 14px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;color:inherit}
 #portalQuery{display:block;width:100%;height:40px;min-height:40px;padding:4px 0;border:0;border-bottom:3px solid #2b1c17;border-radius:0;background:transparent;color:#2b1c17;font:600 17px/1.4 Inter,sans-serif}
 #portalQuery::placeholder{color:#6b5648;font-weight:400;opacity:1}
 #portalQuery:focus{outline:0;background:#fff66980;box-shadow:0 2px #2b1c17}
-.gateStreet{--mat:102px;position:relative;isolation:isolate;display:grid;grid-template-columns:2fr 2fr 3fr 2fr;gap:0 14px;align-items:end}
-.gateBlock{position:relative;min-width:0}
-.gateBlock:before{content:"";position:absolute;bottom:0;left:-100vw;right:-100vw;height:var(--mat);background:#2b1c17;z-index:1}
-.gateRoof{display:block;width:100%;height:auto;margin-bottom:-2px}
-.gateWall{position:relative;border:3px solid #2b1c17;border-bottom:0;background:var(--wall)}
-.gateWall h3{margin:0;padding:7px 8px 6px;background:#2b1c17;color:#fffbee;font:600 15px/1.2 Inter,sans-serif;letter-spacing:0;text-align:center}
-.gateDoors{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.gate{display:block;min-width:0;color:#fffbee;text-decoration:none}
-.gate>*{transition:opacity .2s}
-.gate svg{display:block;width:min(82%,124px);height:auto;margin:12px auto 0;overflow:visible}
-.gateMat{position:relative;z-index:2;display:block;height:var(--mat);margin:0 -3px;padding:14px 5px 0;text-align:center}
-.gateMat:before{content:"";position:absolute;top:0;left:50%;width:min(90%,140px);height:11px;transform:translateX(-50%);background:#fff669;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);opacity:0;transition:opacity .3s}
-.gateMat b{display:block;font:600 15px/1.25 Inter,sans-serif;text-wrap:balance}
-.gateMat small{display:block;margin-top:3px;font:400 13px/1.3 Inter,sans-serif;color:#e5d8cb}
-.leafL,.leafR{transition:transform .45s cubic-bezier(.3,.8,.3,1)}
-.leafL{transform-origin:16px 160px}.leafR{transform-origin:104px 160px}
-.gate:is(:hover,:focus-visible,.found) .leafL{transform:scaleX(.2) skewY(-14deg)}
-.gate:is(:hover,:focus-visible,.found) .leafR{transform:scaleX(.2) skewY(14deg)}
-.gate:is(:hover,:focus-visible,.found) .gateMat:before{opacity:1}
-.gate:is(:hover,:focus-visible) b{color:#fff669}
-.gate.lost svg{opacity:.3}.gate.lost .gateMat{opacity:.45}
-#portals .gate:focus-visible{outline:3px solid #fff669;outline-offset:-5px}
-@media(prefers-reduced-motion:no-preference){
-.gateStreet.greet .leafL{animation:gateL 1.7s calc(var(--i)*.13s) ease-in-out}
-.gateStreet.greet .leafR{animation:gateR 1.7s calc(var(--i)*.13s) ease-in-out}
-.gateStreet.greet .gateMat:before{animation:gateGlow 1.7s calc(var(--i)*.13s) ease-in-out}
-@keyframes gateL{35%,65%{transform:scaleX(.2) skewY(-14deg)}}
-@keyframes gateR{35%,65%{transform:scaleX(.2) skewY(14deg)}}
-@keyframes gateGlow{35%,65%{opacity:1}}}
-@media(max-width:1250px){
-.gateStreet{grid-template-columns:2fr 3fr;gap:18px 14px;--mat:88px}
-.gateBlock:nth-child(1){order:1}.gateBlock:nth-child(3){order:2}.gateBlock:nth-child(4){order:3}.gateBlock:nth-child(2){order:4}
-.gateMat b{font-size:14px}.gateMat small{font-size:12px}
-.gateRoof{max-width:290px;margin-inline:auto}.gateBlock:nth-child(3) .gateRoof{max-width:none}.gate svg{width:min(70%,96px)}}
-@media(max-width:700px){
-.gateStreet{grid-template-columns:minmax(0,1fr);gap:8px;--mat:68px}
-.gateBlock:nth-child(n){order:0}
-.gateBlock:nth-child(n) .gateRoof{max-width:190px}.gateWall h3{padding:4px}.gate svg{width:72px;margin-top:6px}.gateMat{padding-top:10px}
-.gateMat b{font-size:14px}.gateFind{flex-basis:100%}}
+/* A mountain-road signpost: tax boards point left, business boards point right. */
+.signRoad{position:relative;isolation:isolate;margin-top:-14px;padding:56px 0 54px}
+.signLand{position:absolute;z-index:-1;left:50%;bottom:0;width:100vw;min-width:1100px;height:100%;transform:translateX(-50%)}
+.signPole{position:absolute;z-index:2;top:44px;bottom:16px;left:50%;width:24px;margin-left:-12px;border:3px solid #2b1c17;border-radius:4px 4px 0 0;background:#a8703c;background-image:linear-gradient(90deg,transparent 58%,#8a5730 58%);pointer-events:none}
+.signCap{position:absolute;z-index:3;top:0;left:50%;width:88px;margin-left:-44px;pointer-events:none}
+.signStone{position:absolute;z-index:1;bottom:8px;left:calc(50% + 40px);width:42px}
+.signArms{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:1080px;margin:0 auto}
+.signSide{display:flex;flex-direction:column;gap:11px;min-width:0}
+.signSide.toL{align-items:flex-end}
+.signSide h3{margin:0 0 -3px;padding:0 26px;font:600 15px/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#2b1c17}
+.gate{--turn:0deg;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;width:var(--long);min-height:44px;padding:5px 36px 5px 26px;color:#2b1c17;text-decoration:none;transform:rotate(calc(var(--turn)*.6));transform-origin:0 50%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.toL .gate{padding:5px 26px 5px 36px;transform-origin:100% 50%}
+.gate>svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible}
+.toL .gate>svg{transform:scaleX(-1)}
+.gate>svg path{fill:var(--paint);stroke:#2b1c17;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gate>svg .grain{fill:none;stroke-width:1.5;opacity:.22}
+.gate>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.toL .gate>span{justify-content:flex-end}
+.gate b{font:600 17px/1.22 Inter,sans-serif}
+.gate small{font:400 13px/1.3 Inter,sans-serif}
+.gate i{flex:none;font:600 17px/1 Inter,sans-serif}
+.toL .gate i{order:-1}.toL .gate i.go{transform:scaleX(-1)}
+.toL .gate>span{flex:1;text-align:right}
+.gate:is(:hover,:focus-visible,.found){--turn:0deg!important;transform:rotate(0) translateX(10px)}
+.toL .gate:is(:hover,:focus-visible,.found){transform:rotate(0) translateX(-10px)}
+.gate:is(:hover,:focus-visible,.found)>svg path:first-child{fill:#fff}
+.gate.ask{color:#fff669;--paint:#2b1c17}.gate.ask:is(:hover,:focus-visible)>svg path:first-child{fill:#4a3128}
+.gate.lost{opacity:.3}
+#portals .gate:focus-visible{outline:3px solid #254b83;outline-offset:4px}
+@keyframes signSwing{0%,100%{rotate:0deg}25%{rotate:2.6deg}55%{rotate:-1.7deg}80%{rotate:.7deg}}
+.signRoad.greet .gate{animation:signSwing 1.3s calc(var(--i)*.07s) ease-in-out}
+@media(prefers-reduced-motion:reduce){.signRoad.greet .gate{animation:none}.gate{transition:none}}
+@media(max-width:1000px){.gate b{flex-basis:100%;font-size:15px}.gate small{font-size:12px}.gate{padding:5px 30px 5px 22px;gap:8px}.toL .gate{padding:5px 22px 5px 30px}}
+@media(max-width:760px){
+.signRoad{margin-top:4px;padding:54px 0 48px}
+.signArms{grid-template-columns:minmax(0,1fr);gap:10px}
+.signPole{left:36px;width:20px;margin-left:-10px}.signCap{left:36px;width:80px;margin-left:-38px;top:0}
+.signSide,.signSide.toL{align-items:flex-start;gap:7px}
+.signSide h3{align-self:flex-start;margin-left:58px;padding:0}
+.gate,.toL .gate{z-index:3;width:calc(var(--long) - 6px);min-height:44px;padding:4px 32px 4px 20px;transform-origin:36px 50%}
+.toL .gate>svg,.toL .gate i.go{transform:none}.toL .gate>span{text-align:left;justify-content:flex-start}.toL .gate i{order:0}
+.toL .gate:is(:hover,:focus-visible,.found){transform:rotate(0) translateX(6px)}
+.signStone{left:auto;right:8px;bottom:8px;width:42px}
+.gateFind{flex-basis:100%}}
 </style>
 <style>.svPanel .svBrief{padding:16px 0 0;border:0}.svBrief{background:#fffdf6;color:#2b1c17;padding:clamp(16px,2vw,28px);border:1px solid #39251d24;border-top:0;font:400 15px/1.55 Inter,sans-serif}
 .svFit,.svRoute{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -1123,23 +1137,24 @@ i.ok{background:var(--gr);color:#24170f}i.pr{background:rgba(255,91,79,.18);colo
 <footer id="signature">
  <div class="sky" id="sky">
  <svg class="skyStars" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMin slice" fill="#fffaf0" aria-hidden="true"><circle cx="5" cy="8" r="1.0"/><circle cx="378" cy="205" r="1.6"/><circle cx="751" cy="152" r="2.2"/><circle cx="1124" cy="99" r="1.0"/><circle cx="67" cy="46" r="1.6"/><circle cx="440" cy="243" r="2.2"/><circle cx="813" cy="190" r="1.0"/><circle cx="1186" cy="137" r="1.6"/><circle cx="129" cy="84" r="2.2"/><circle cx="502" cy="31" r="1.0"/><circle cx="875" cy="228" r="1.6"/><circle cx="1248" cy="175" r="2.2"/><circle cx="191" cy="122" r="1.0"/><circle cx="564" cy="69" r="1.6"/><circle cx="937" cy="16" r="2.2"/><circle cx="1310" cy="213" r="1.0"/><circle cx="253" cy="160" r="1.6"/><circle cx="626" cy="107" r="2.2"/><circle cx="999" cy="54" r="1.0"/><circle cx="1372" cy="251" r="1.6"/><circle cx="315" cy="198" r="2.2"/><circle cx="688" cy="145" r="1.0"/><circle cx="1061" cy="92" r="1.6"/><circle cx="1434" cy="39" r="2.2"/><circle cx="377" cy="236" r="1.0"/><circle cx="750" cy="183" r="1.6"/><circle cx="1123" cy="130" r="2.2"/><circle cx="66" cy="77" r="1.0"/><circle cx="439" cy="24" r="1.6"/><circle cx="812" cy="221" r="2.2"/><circle cx="1185" cy="168" r="1.0"/><circle cx="128" cy="115" r="1.6"/><circle cx="501" cy="62" r="2.2"/><circle cx="874" cy="9" r="1.0"/><circle cx="1247" cy="206" r="1.6"/><circle cx="190" cy="153" r="2.2"/><circle cx="563" cy="100" r="1.0"/><circle cx="936" cy="47" r="1.6"/><circle cx="1309" cy="244" r="2.2"/><circle cx="252" cy="191" r="1.0"/><circle cx="625" cy="138" r="1.6"/><circle cx="998" cy="85" r="2.2"/><circle cx="1371" cy="32" r="1.0"/><circle cx="314" cy="229" r="1.6"/><circle cx="687" cy="176" r="2.2"/><circle cx="1060" cy="123" r="1.0"/><path fill="#fff669" d="M1216 34a38 38 0 1 0 30 60 32 32 0 0 1-30-60Z"/></svg>
- <fieldset class="skyArc" aria-label="Consultation time, Pakistan time"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 100Q50-100 100 100"/></svg>
- <div class="skySun" id="skySun" aria-hidden="true"><svg viewBox="-50 -50 100 100" stroke="#2b1c17" stroke-width="3" stroke-linejoin="round"><g id="skyRays"><path transform="rotate(0)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(30)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/><path transform="rotate(60)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(90)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/><path transform="rotate(120)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(150)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/><path transform="rotate(180)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(210)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/><path transform="rotate(240)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(270)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/><path transform="rotate(300)" d="M-9-27 0-46 9-27Z" fill="#fff669"/><path transform="rotate(330)" d="M-9-27 0-46 9-27Z" fill="#ff805f"/></g><circle r="28" fill="#ff805f"/><path fill="#ffb08f" stroke="none" d="M-20-12A24 24 0 0 1 14-20L0 0Z"/></svg></div></fieldset>
  <div class="skyWords"><h2>Let’s talk at <span id="skyTime">10:00 AM</span></h2>
- <p>It’s <time id="pkClock"></time> in Islamabad now. Drag the sun to choose a consultation time, Monday to Friday.</p>
+ <p>It’s <time id="pkClock"></time> in Islamabad now. Drag the jeep across the bridge to choose a consultation time, Monday to Friday.</p>
  <div class="signActions"><a class="skyBook" id="skyBook" href="#contact-book">Book 10:00 AM</a><a href="#contact">Send a message</a></div></div>
- <svg class="margalla" viewBox="0 0 1440 166" preserveAspectRatio="none" fill="none" aria-hidden="true">
-  <path class="farRidge" d="M0 60l88 14 42-10 50 12 52-17 34 5 77-26 56 13 25-5 84 29 50-11 54 8 120-42 63 19 38-7 91 33 41-4 80 26 59-24 30 5 112-44 41 8 46-10 60 24 47-10v120H0Z"/>
-  <path class="nearRidge" d="M0 82l72 11 102-26 46 22 74 4 70-23 80 29 65-7 131 19 58-25 41 2 42-19 108 23 67-9 32 12 74-10 60 12 114-29 56 14 76-22 72 18v88H0Z"/>
-  <g stroke="#dfbd79" stroke-width="1.6" fill="#201510" stroke-linejoin="round">
-   <path d="M0 141h110v-12h17v12h42v-23h23v23h11v-15h38v15h108v-14h36v14h155v-14h56v-10h208v10h56v14h180v-7h52v7h80v-32h19v32h9v-38h17v38h55v-15h26v15h142v36H0Z"/>
-   <path id="minar-frosko" d="M563 142l3-84 3-37 3 37 3 84m-12-78h12m-12 5h12"/>
-   <use href="#minar-frosko" x="262"/><use href="#minar-frosko" x="53" y="-18"/><use href="#minar-frosko" x="209" y="-18"/>
-   <path d="M591 115l33-7 76-49 76 49 33 7-109 12zM700 59l-31 64m31-64 31 64m-31-64V43m-94 75v24h188v-24m-164 2v22m25-19v19m25-17v17m40-17v17m25-19v19m25-22v22m-211 0h282"/>
-  </g>
-  <g class="cityGlow" fill="#fff669"><path d="M174 122h5v5h-5Z"/><path d="M212 133h5v5h-5Z"/><path d="M228 133h5v5h-5Z"/><path d="M356 134h5v5h-5Z"/><path d="M1177 116h5v5h-5Z"/><path d="M1177 126h5v5h-5Z"/><path d="M1186 121h5v5h-5Z"/><path d="M1205 110h5v5h-5Z"/><path d="M1205 122h5v5h-5Z"/><path d="M1213 116h5v5h-5Z"/><path d="M1278 133h5v5h-5Z"/><path d="M1060 137h5v5h-5Z"/><path d="M550 134h5v5h-5Z"/><path d="M846 134h5v5h-5Z"/></g>
-  <path fill="#201510" d="M0 149h1440v17H0z"/>
- </svg></div>
+ <div class="bridge">
+ <svg class="bridgeLand" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0 150 130 90 250 130 420 60 540 120 690 14 760 50 850 110 990 66 1130 124 1270 70 1440 140V250H0Z"/><path class="snow" d="M690 14 760 50 792 71 755 66 728 84 694 58 662 74 632 58ZM420 60 463 82 430 80 410 92 377 78ZM1270 70 1318 90 1280 88 1255 98 1225 87Z"/><path class="near" d="M0 190 200 140 390 186 560 150 740 192 930 148 1120 188 1290 145 1440 180V250H0Z"/><path fill="#9ed5ff" stroke="#2b1c17" stroke-width="3" vector-effect="non-scaling-stroke" d="M-9 222Q170 212 360 221T720 220 1080 221 1449 219V260H-9Z"/><path fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M340 234h70M520 240h110M690 231h60M850 239h90M1010 232h50"/></svg>
+ <fieldset class="skyArc" aria-label="Consultation time, Pakistan time"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <path class="cliff" d="M-90 -120 -34 -120 -25 -65 -17 -25H-6L-7 120 -9 200 -6.500 290 -9 420V700H-90Z"/><path class="cliff" d="M 190 -120 134 -120 125 -65 117 -25 H 106 L 107 120 109 200 106.5 290 109 420 V 700 H 190 Z"/>
+  <path class="rope" d="M-20 -25L-6.0 -235 -2.0 -194 2.0 -155 6.0 -120 10.0 -88 14.0 -59 18.0 -33 22.0 -10 26.0 10 30.0 27 34.0 41 38.0 51 42.0 59 46.0 63 50.0 65 54.0 63 58.0 59 62.0 51 66.0 41 70.0 27 74.0 10 78.0 -10 82.0 -33 86.0 -59 90.0 -88 94.0 -120 98.0 -155 102.0 -194 106.0 -235L120 -25"/><path class="hang" d="M-2 -194V-8M2 -155V8M6 -120V23M10 -88V36M14 -59V48M18 -33V59M22 -10V69M26 10V77M30 27V84M34 41V90M38 51V94M42 59V97M46 63V99M50 65V100M54 63V99M58 59V97M62 51V94M66 41V90M70 27V84M74 10V77M78 -10V69M82 -33V59M86 -59V48M90 -88V36M94 -120V23M98 -155V8M102 -194V-8"/>
+  <path d="M-6 -25V-250" stroke="#2b1c17" stroke-width="13"/><path d="M-6 -25V-250" stroke="#ff805f" stroke-width="7"/><path d="M106 -25V-250" stroke="#2b1c17" stroke-width="13"/><path d="M106 -25V-250" stroke="#ff805f" stroke-width="7"/>
+  <path d="M-6.0 -25 -2.0 -8 2.0 8 6.0 23 10.0 36 14.0 48 18.0 59 22.0 69 26.0 77 30.0 84 34.0 90 38.0 94 42.0 97 46.0 99 50.0 100 54.0 99 58.0 97 62.0 94 66.0 90 70.0 84 74.0 77 78.0 69 82.0 59 86.0 48 90.0 36 94.0 23 98.0 8 102.0 -8 106.0 -25" stroke="#2b1c17" stroke-width="9"/><path d="M-6.0 -25 -2.0 -8 2.0 8 6.0 23 10.0 36 14.0 48 18.0 59 22.0 69 26.0 77 30.0 84 34.0 90 38.0 94 42.0 97 46.0 99 50.0 100 54.0 99 58.0 97 62.0 94 66.0 90 70.0 84 74.0 77 78.0 69 82.0 59 86.0 48 90.0 36 94.0 23 98.0 8 102.0 -8 106.0 -25" stroke="#e9b872" stroke-width="4" stroke-dasharray="9 2"/>
+ </svg>
+ <div class="skySun" id="skySun" aria-hidden="true"><svg viewBox="-52 -66 104 66" fill="none" stroke="#2b1c17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="face" id="jeepFace">
+  <path fill="#fffbee" d="M-32-54h40v-6h-40Z"/><path fill="#9ed5ff" d="M-26-60h30v-5h-30Z"/><path d="M-20-65v11M0-65v11" stroke-width="2"/>
+  <path fill="#ff805f" d="M-45-12V-32H-40L-36-52H14L25-33 44-30Q47-29 47-25V-12Z"/>
+  <path fill="#dff2ff" d="M-32-33-29-46H-13V-33ZM-6-33V-46H11L19-33Z"/>
+  <path d="M-10-50V-14M-45-22H47" stroke-width="2"/><path fill="#fff669" d="M41-27h6v6h-6Z" stroke-width="2"/>
+  <circle cx="-47" cy="-27" r="6" fill="#2b1c17" stroke="none"/><g transform="translate(-27 -11)"><circle r="11" fill="#2b1c17" stroke="none"/><g class="wheel"><circle r="5.5" fill="#fffaf0" stroke="none"/><path d="M-5 0H5M0-5V5" stroke-width="2"/></g></g><g transform="translate(28 -11)"><circle r="11" fill="#2b1c17" stroke="none"/><g class="wheel"><circle r="5.5" fill="#fffaf0" stroke="none"/><path d="M-5 0H5M0-5V5" stroke-width="2"/></g></g></g></svg></div></fieldset>
+ </div></div>
  <div class="w">
 <div class="fcols"><div><h4>Services</h4><ul id="fsvc"></ul></div>
       <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">All guides</a></li><li><a href="#about">About us</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#contact">Contact</a></li></ul></div>
@@ -1195,7 +1210,7 @@ const FOLD_RIDGE=`<svg class="foldRidge" viewBox="0 0 1440 300" preserveAspectRa
 function foldFiles(){
  const slab=(x,y,w,h,fill,turn=0,tab='',spine='')=>`<g transform="rotate(${turn} ${x+w/2} ${y})">${tab?`<path d="M${x+w*.42} ${y+3}v-19q0-6 6-6h74q6 0 8 6l5 19" fill="${fill}"/><text x="${x+w*.42+44}" y="${y-3}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#2b1c17" stroke="none">${tab}</text>`:''}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}"/>${h>24?`<path d="M${x+(spine?92:14)} ${y+h*.36}h${w*.7}M${x+(spine?92:34)} ${y+h*.68}h${w*.76}" stroke-width="1.5" opacity=".5"/>`:''}${spine?`<text x="${x+20}" y="${y+h/2+6}" font-family="Inter,sans-serif" font-size="17" font-weight="700" fill="#2b1c17" stroke="none">${spine}</text>`:''}</g>`;
  return `<svg viewBox="0 -50 640 650" aria-hidden="true" stroke="#2b1c17" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
- ${slab(52,572,576,60,'#fffbee')}${slab(96,540,510,34,'#ff805f',.3,'','PSEB')}${slab(74,514,540,26,'#fffbee',-.6)}${slab(128,482,474,33,'#9ed5ff',.4,'','SECP')}${slab(112,464,470,18,'#fffbee',-.5)}${slab(150,438,400,27,'#ffcc82',0,'FBR')}</svg>`
+ ${slab(52,572,576,25,'#fffbee')}${slab(96,540,510,34,'#ff805f',.3,'','PSEB')}${slab(74,514,540,26,'#fffbee',-.6)}${slab(128,482,474,33,'#9ed5ff',.4,'','SECP')}${slab(112,464,470,18,'#fffbee',-.5)}${slab(150,438,400,27,'#ffcc82',0,'FBR')}</svg>`
 }
 function cta(t,service=''){
  const topics=[...(service?[service]:[]),'General enquiry',...C.map(c=>c.label)];
@@ -1596,56 +1611,43 @@ function serviceDesk(){
  <a href="#services">All ${G.length} guides <span aria-hidden="true">↗</span></a></div>
  <div class="svDirectory">${C.map(serviceSheet).join('')}</div></div></section>`
 }
-const portalGroups=[
-['Federal tax',[0,1],'#9ed5ff','<svg class="gateRoof" viewBox="0 0 400 96"><path fill="#fff669" d="M200 6h52l-12 11 12 11h-52"/><path d="M200 52V4"/><path fill="#ff805f" d="M22 80 200 34l178 46Z"/><circle cx="200" cy="63" r="9" fill="#fffbee"/><path fill="#fffbee" d="M8 80h384v18H8Z"/></svg>'],
-['Companies',[2,3],'#fff669','<svg class="gateRoof" viewBox="0 0 400 150"><path fill="#ff805f" d="M250 150V62h112v88Z"/><path fill="#fffbee" d="M34 150V24l186-16v142Z"/><path d="M96 18V2"/><g fill="#9ed5ff" stroke-width="3">'+[0,1,2,3].map(c=>[0,1,2].map(r=>`<path d="M${52+c*40} ${42+r*34}h26v20h-26Z"/>`).join('')).join('')+'</g><g fill="#2b1c17" stroke="none">'+[0,1,2].map(c=>[0,1].map(r=>`<path d="M${268+c*30} ${80+r*32}h16v16h-16Z"/>`).join('')).join('')+'</g></svg>'],
-['Provincial tax',[4,5,6],'#ff805f','<svg class="gateRoof" viewBox="0 0 600 112"><path fill="#ff805f" d="M0 112V88h600v24Z"/><g fill="#fffbee"><path d="M62 88V66h76v22Z"/><path d="M58 66C50 40 92 38 100 14 108 38 150 40 142 66Z"/><path fill="#9ed5ff" d="M232 88V76h136v12Z"/><path fill="#fff669" d="M238 76a62 56 0 0 1 124 0Z"/><path fill="#e9b872" d="M452 88V34h16v12h16V34h16v12h16V34h16v54Z"/></g><path d="M100 14V4M300 20V6M78 88V74q8-10 16 0v14m12 0V74q8-10 16 0v14M492 88V68q8-10 16 0v20"/></svg>'],
-['Trade & IT',[7,8],'#e9b872','<svg class="gateRoof" viewBox="0 0 400 118"><path d="M58 118V14m0 0 156 0M58 14l-34 22M58 34l40-20M190 14v22" stroke-width="5"/><path fill="#9ed5ff" d="M136 36h108v40H136Z"/><path d="M154 44v24m18-24v24m18-24v24m18-24v24m18-24v24" stroke-width="3"/><path fill="#ff805f" d="M112 78h150v40H112Z"/><path d="M132 86v24m20-24v24m20-24v24m20-24v24m20-24v24m20-24v24" stroke-width="3"/><path d="M330 118V78"/><path fill="#fffbee" d="M288 34q-4 58 66 58Z"/><path d="M320 64l28-26"/><circle cx="350" cy="36" r="5" fill="#ff805f"/></svg>']
-];
-/* Nine doors: [arch, leaf colour, frame colour, ornament for the left leaf (mirrored on the right)] */
-const gateArt=(()=>{
- const flat='M16 160V22H104V160Z',round='M16 160V60A44 44 0 0 1 104 60V160Z',point='M16 160V66Q18 34 60 14 102 34 104 66V160Z';
- const cusp='M16 160V70q-3-14 9-17-2-14 12-15 2-13 13-13 4-3 10-13 6 10 10 13 11 0 13 13 14 1 12 15 12 3 9 17V160Z';
- const knob='<circle cx="53" cy="98" r="3.5" fill="#fff669"/>',bar='<path d="M53 84v30" stroke-width="5"/>';
- return [
- [flat,'#ff805f','#fff669','<path d="M24 34h27v34H24ZM24 78h27v70H24Z"/><path d="M24 51h27M37 34v34"/>'+knob],
- [flat,'#9ed5ff','#ff805f','<path fill="#fffbee" d="M24 34h27v114H24Z"/><path d="m29 50 4 4 7-8m-11 26 4 4 7-8m-11 26 4 4 7-8m-11 26 4 4 7-8"/>'],
- [round,'#fffbee','#ff805f','<path fill="#9ed5ff" d="M24 78h27v70H24ZM25 68q0-34 26-42v42Z"/>'+bar],
- [flat,'#9ed5ff','#fffbee','<path d="M22 60 50 34M22 80l28-26M22 146l28-26" stroke="#fffbee"/>'+bar],
- [cusp,'#bd463b','#fffbee','<path fill="#ff805f" d="M24 74h27v20H24ZM24 102h27v20H24ZM24 130h27v20H24Z"/><path d="M37 78l7 6-7 6-7-6Zm0 28 7 6-7 6-7-6Zm0 28 7 6-7 6-7-6Z" fill="#fff669"/>'],
- [round,'#33588f','#9ed5ff','<g fill="#fffbee"><path d="M38 62l4 8 9 4-9 4-4 8-4-8-9-4 9-4ZM38 92l4 8 9 4-9 4-4 8-4-8-9-4 9-4ZM38 122l4 8 9 4-9 4-4 8-4-8-9-4 9-4Z"/></g>'],
- [point,'#a8703c','#e9b872','<g fill="#fff669">'+[72,92,112,132,150].map(y=>`<circle cx="26" cy="${y}" r="2.8"/><circle cx="38" cy="${y}" r="2.8"/><circle cx="50" cy="${y}" r="2.8"/>`).join('')+'</g><path d="M16 82h44M16 122h44"/>'],
- [flat,'#ff805f','#fffbee','<path d="M25 28v126M34 28v126M43 28v126" stroke-width="2"/><path d="M52 24v134" stroke-width="4"/><path d="M46 96h12" stroke-width="6"/>'],
- [flat,'#fffbee','#9ed5ff','<path fill="#2b1c17" d="M23 32h37v56H23Z"/><path d="m50 48-13 12 13 12" stroke="#fff669" stroke-width="5"/><path d="M24 102h27M24 114h18M24 126h27M24 138h12"/>']
- ].map(([arch,leaf,frame,deco],i)=>{
-  const half=`<path fill="${leaf}" d="M16 0H60V160H16Z"/>${deco}`;
-  return `<svg viewBox="0 0 120 160" fill="none" stroke="#2b1c17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="gate${i}"><path d="${arch}"/></clipPath></defs>
- <path d="${arch}" fill="${frame}" stroke="#2b1c17" stroke-width="19"/><path d="${arch}" stroke="${frame}" stroke-width="13"/>
- <g clip-path="url(#gate${i})"><path fill="#fff669" stroke="none" d="M0 0H120V160H0Z"/><path d="M48 108 72 84M54 84h18v18" stroke-width="6"/>
- <g class="leafL">${half}</g><g class="leafR"><g transform="matrix(-1 0 0 1 120 0)">${half}</g></g></g><path d="${arch}"/></svg>`});
-})();
+const portalGroups=[['Federal tax',[0,1]],['Companies',[2,3]],['Provincial tax',[4,5,6]],['Trade & IT',[7,8]]];
 const portalTasks=['Register or file a return','Check my filer status','Check a company name','Register or update a company','Punjab sales tax','Sindh sales tax','KP sales tax','Manage imports & exports','Register an IT firm or freelancer'];
 const gateWords=['NTN FBR income','FBR ATL active taxpayer','','incorporation SECP','','','Khyber Pakhtunkhwa','PSW','freelance'];
+/* Two sides of one post: [side, heading, boards as [portal, length %, tilt]] */
+const signSides=[
+['toL','Tax',[[0,96,-1.1],[1,84,.9],[4,92,-.7],[5,80,1.2],[6,88,-.9]]],
+['toR','Business',[[2,88,1],[3,97,-.8],[7,92,.8],[8,98,-1.1]]]
+];
+const signPaint=['#fff669','#fff669','#9ed5ff','#9ed5ff','#ffcc82','#ffcc82','#ffcc82','#ff9d80','#ff9d80'];
+const BOARD='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 94 0 100 50 94 100 0 96Z"/><path class="grain" d="M3 11H34M58 89H91"/></svg>';
 function portalStreet(){
- return `<div class="gateStreet">${portalGroups.map(([group,ids,wall,roof])=>`<div class="gateBlock" style="--n:${ids.length};--wall:${wall}">${roof.replace('<svg','<svg aria-hidden="true" fill="none" stroke="#2b1c17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"')}<div class="gateWall"><h3>${E(group)}</h3><div class="gateDoors">${ids.map(i=>`<a class="gate" style="--i:${i}" data-gate="${i}" href="${E(PORTALS[i][2])}" target="_blank" rel="noopener noreferrer">${gateArt[i]}<span class="gateMat"><b>${E(portalTasks[i])}</b><small>${E(PORTALS[i][0])}</small></span></a>`).join('')}</div></div></div>`).join('')}</div>`
+ const board=([i,long,turn])=>`<a class="gate" style="--i:${i};--long:${long}%;--turn:${turn}deg;--paint:${signPaint[i]}" data-gate="${i}" href="${E(PORTALS[i][2])}" target="_blank" rel="noopener noreferrer">${BOARD}<span><b>${E(portalTasks[i])}</b><small>${E(PORTALS[i][0])}</small></span><i class="go" aria-hidden="true">↗</i></a>`;
+ return `<div class="signRoad">
+ <svg class="signLand" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path fill="#f8edd5" d="M0 330 150 215 240 270 430 95 520 170 640 70 720 20 810 110 890 80 1060 235 1190 150 1330 260 1440 200V560H0Z"/><path fill="#fffdf6" d="M430 95 520 170 470 165 440 190 405 160 380 141ZM640 70 720 20 810 110 760 105 730 140 690 100 655 125 600 103ZM1190 150 1250 197 1205 190 1180 215 1130 187Z"/><path fill="#f6d98f" d="M0 470 220 415 420 462 690 420 930 468 1180 410 1440 460V560H0Z"/><path fill="#fff669" d="M0 520Q360 455 760 492T1440 488V560H0Z"/></svg>
+ <svg class="signCap" viewBox="0 0 138 84" fill="none" stroke="#2b1c17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#fffbee" d="M97 48Q92 18 118 3 126 26 107 50Z"/><path d="M103 47Q107 26 116 10" stroke-width="2"/><path fill="#c89a63" d="M23 56Q20 26 69 24 118 26 115 56Z"/><path d="M36 37Q68 28 102 37" stroke-width="2" opacity=".45"/><path fill="#e0b981" d="M20 52Q69 40 118 52 129 55 126 66 122 78 69 79 16 78 12 66 9 55 20 52Z"/><path d="M24 64Q69 54 114 64" stroke-width="2" opacity=".45"/></svg>
+ <div class="signPole"></div>
+ <div class="signArms">${signSides.map(([side,head,boards])=>`<div class="signSide ${side}"><h3>${head}</h3>${boards.map(board).join('')}${side==='toR'?`<a class="gate ask" style="--i:9;--long:91%;--turn:.9deg" href="#contact">${BOARD}<span><b>Not sure? Ask Frosko</b><small>We’ll point you the right way</small></span><i aria-hidden="true">→</i></a>`:''}</div>`).join('')}</div>
+ <svg class="signStone" viewBox="0 0 74 82" stroke="#2b1c17" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path fill="#fffbee" d="M8 80V34Q8 3 37 3T66 34V80Z"/><path fill="#ff805f" d="M8 34Q8 3 37 3T66 34Z"/><g fill="#2b1c17" stroke="none" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700"><text x="37" y="25" font-size="12">Frosko</text><text x="37" y="60" font-size="19">0 km</text></g></svg>
+ </div>`
 }
-/* Searching opens the doors that match. */
+/* Searching straightens the boards that match. */
 document.addEventListener('input',e=>{
  if(e.target.id!=='portalQuery')return;
- const words=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean),street=document.querySelector('.gateStreet');
+ const words=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean),street=document.querySelector('.signRoad');
  street.classList.remove('greet');let n=0;
- street.querySelectorAll('.gate').forEach(a=>{
+ street.querySelectorAll('.gate[data-gate]').forEach(a=>{
   const i=+a.dataset.gate,group=portalGroups.find(g=>g[1].includes(i))[0];
   const text=[group,portalTasks[i],...PORTALS[i].slice(0,2),gateWords[i]].join(' ').toLowerCase(),hit=words.every(w=>text.includes(w));
   a.classList.toggle('found',hit&&words.length>0);a.classList.toggle('lost',!hit);n+=hit
  });
- document.getElementById('portCount').textContent=!words.length?GATE_NOTE:n?n+(n===1?' door matches.':' doors match.'):'No door matches. Try “tax”, “company” or “SECP”.'
+ document.getElementById('portCount').textContent=!words.length?GATE_NOTE:n?n+(n===1?' sign matches.':' signs match.'):'No sign matches. Try “tax”, “company” or “SECP”.'
 });
-const GATE_NOTE='Nine official websites, one door each. They open in a new tab.';
+const GATE_NOTE='Nine official websites on one signpost. They open in a new tab.';
 let gateWatch;
 function gateStage(){
  gateWatch?.disconnect();
- const street=document.querySelector('.gateStreet');if(!street||!window.IntersectionObserver)return;
+ const street=document.querySelector('.signRoad');if(!street||!window.IntersectionObserver)return;
  gateWatch=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){gateWatch.disconnect();setTimeout(()=>street.classList.add('greet'),700)}},{threshold:.5});
  gateWatch.observe(street);
 }
@@ -1802,7 +1804,7 @@ ${serviceDesk()}
 <div id="paymore" hidden>Yearly tax <b id="qa"></b> · Effective rate <b id="qe"></b><div id="qc"></div></div></div></div></div></div></div></section>
 
 
-<section id="portals" aria-labelledby="portalTitle"><div class="w"><div class="gateHead"><div><h2 id="portalTitle">Which door do you need?</h2><p id="portCount" aria-live="polite">${GATE_NOTE}</p></div>
+<section id="portals" aria-labelledby="portalTitle"><div class="w"><div class="gateHead"><div><h2 id="portalTitle">Which way do you need to go?</h2><p id="portCount" aria-live="polite">${GATE_NOTE}</p></div>
 <label class="gateFind">Find an official portal<input type="search" id="portalQuery" placeholder="Try “filer” or “company”" autocomplete="off"></label></div>
 ${portalStreet()}</div></section>
 
@@ -2265,12 +2267,12 @@ app.addEventListener('click',async e=>{
 });
 app.addEventListener('click',e=>{if(e.target.closest('.letter .done a[href^="mailto:"]'))sendLetter()});
 app.addEventListener('submit',e=>{e.preventDefault();submitForm(e.target)});
-/* The sky over Islamabad: drag the sun to choose a consultation time. */
+/* The bridge under an Islamabad sky: drive the jeep to choose a consultation time. */
 (()=>{
- const sky=document.getElementById('sky'),arc=sky.querySelector('.skyArc'),sun=document.getElementById('skySun'),rays=document.getElementById('skyRays');
+ const sky=document.getElementById('sky'),arc=sky.querySelector('.skyArc'),sun=document.getElementById('skySun'),face=document.getElementById('jeepFace'),wheels=sun.querySelectorAll('.wheel');let was=0;
  const label=document.getElementById('skyTime'),book=document.getElementById('skyBook'),last=TIMES.length-1;
  const stops=TIMES.map((t,i)=>{
-  const x=i/last*100,el=document.createElement('label');el.className='skyStop';el.style.cssText=`left:${x}%;top:${(2*x/100-1)**2*100}%`;
+  const x=i/last*100,el=document.createElement('label');el.className='skyStop';el.style.cssText=`left:${x}%;top:${(1-(2*x/100-1)**2)*100}%`;
   el.innerHTML=`<input type="radio" name="skyTime" value="${i}" aria-label="${t}"${i?'':' checked'}><span aria-hidden="true">${t.replace(':00','')}</span>`;
   arc.insertBefore(el,sun);return el;
  });
@@ -2283,15 +2285,19 @@ app.addEventListener('submit',e=>{e.preventDefault();submitForm(e.target)});
  const live=hour<5.5||hour>=18.5?-1:hour<10?(hour-10)/10:hour<12?hour-10:hour<14?2+(hour-12)/2:Math.min(5,hour-11);
  let at=live,pick=0,raf=0,held=false,timer=0;
  function paint(){
+  const root=document.documentElement.style;
   let k=0;while(k<looks.length-2&&at>looks[k+1][0])k++;
   const a=looks[k],b=looks[k+1],t=Math.max(0,Math.min(1,(at-a[0])/(b[0]-a[0])));
   ['--top','--low','--far','--near'].forEach((n,i)=>sky.style.setProperty(n,mix(a[i+1],b[i+1],t)));
+  root.setProperty('--skyTop',mix(a[1],b[1],t));
   sky.style.setProperty('--ink',at<-.3?'#fffaf0':'#2b1c17');sky.style.setProperty('--pop',at<-.3?'#fff669':'#9c2a19');
   sky.style.setProperty('--night',Math.max(0,Math.min(1,-at*1.6-.2)));
   const x=at/last;
-  sun.style.left=Math.max(x,-.05)*100+'%';sun.style.top=((2*x-1)**2*100+Math.max(0,-at)*90)+'%';sun.style.opacity=Math.min(1,(at+1)*2);
-  rays.setAttribute('transform','rotate('+at*36+')');
-  stops.forEach((el,i)=>el.lastElementChild.style.opacity=.75+.25*Math.max(0,1-Math.abs(at-i)));
+  // the deck sags, so the jeep dips and tilts; before 10 AM it waits on the near bank
+  const jx=x<0?Math.max(-.115,x):x,flat=jx<-.06,sagAt=flat?-25:400*jx*(1-jx),tilt=flat?0:Math.atan(4*(1-2*jx)*arc.offsetHeight/(arc.offsetWidth||1));
+  if(Math.abs(at-was)>.002){face.style.transform=at<was?'scaleX(-1)':'';was=at}
+  sun.style.left=jx*100+'%';sun.style.top=sagAt+'%';sun.style.transform=`rotate(${tilt}rad)`;
+  wheels.forEach(w=>w.setAttribute('transform','rotate('+Math.abs(jx)*2400+')'));
  }
  function choose(i){pick=i;label.textContent=TIMES[i];book.textContent='Book '+TIMES[i];stops[i].firstElementChild.checked=true}
  function glide(ms=450){
