@@ -458,12 +458,12 @@ dialog.partnerProfile button{position:absolute;top:10px;right:10px;z-index:2;wid
 .teamLine .fmeta,.teamLine .ownerCard,#storyHeading{grid-column:1/-1}
 #storyHeading{margin:0 0 16px;text-wrap:balance}
 .teamLine .ownerCard .wPreview img{width:100%;left:0;top:0}
-#ownerProfile{padding:0;width:min(92vw,560px);max-height:90dvh}
+#ownerProfile,#waseemProfile,#khalidProfile{padding:0;width:min(92vw,560px);max-height:90dvh}
 .ownerBody{padding:44px 0 24px;overflow:auto;max-height:90dvh;overscroll-behavior:contain}
-#ownerProfile figcaption{width:87%;font-size:clamp(14px,3.8vw,21px);padding:6px 3px}
-#ownerProfile .fstory{padding:8px 6% 0}
-#ownerProfile .fstory p{font-size:16px}
-#ownerProfile .fstory .btn{min-height:44px;padding:0 15px;font-size:15px}
+#ownerProfile figcaption,#waseemProfile figcaption,#khalidProfile figcaption{width:87%;font-size:clamp(14px,3.8vw,21px);padding:6px 3px}
+#ownerProfile .fstory,#waseemProfile .fstory,#khalidProfile .fstory{padding:8px 6% 0}
+#ownerProfile .fstory p,#waseemProfile .fstory p,#khalidProfile .fstory p{font-size:16px}
+#ownerProfile .fstory .btn,#waseemProfile .fstory .btn,#khalidProfile .fstory .btn{min-height:44px;padding:0 15px;font-size:15px}
 @media(max-width:780px){#about .w.teamLine{gap:12px}#storyHeading{margin-bottom:10px}#about .ownerCard strong{font-size:clamp(14px,4.4vw,25px);text-wrap:balance;letter-spacing:-.02em}}
 
 #storyHeading em{position:relative;isolation:isolate;white-space:nowrap}
@@ -1161,7 +1161,12 @@ i.ok{background:var(--gr);color:#24170f}i.pr{background:rgba(255,91,79,.18);colo
 .upHero{height:540px}.upHero img{inset:auto 0 0 0;height:330px;object-position:100% 60%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}.upHero>div{inset:0;width:auto;justify-content:flex-start;gap:14px;padding:24px}
 .upBody{grid-template-columns:minmax(0,1fr);padding:30px 0 44px}.upBody p{font-size:18px}}
 </style>
-</head>
+<style>@media(max-width:620px){.upPage .upGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto;gap:12px}
+.upGrid .up,.upGrid .up.u1,.upGrid .up.u2,.upGrid .up.uf{grid-column:auto!important;grid-row:auto!important;height:286px!important;min-height:0!important;border-radius:22px;border-width:3px}
+.upGrid .up .upIn,.upGrid .up.u1 .upIn{padding:14px 14px}.upGrid .up h2,.upGrid .up.u1 h2{font-size:18px;line-height:1.2;max-width:none;margin-top:6px;letter-spacing:-.02em}
+.upGrid .up.u1 p,.upGrid .uar{display:none}.upGrid .upNo{font-size:13px}
+.upGrid .up img,.upGrid .up.u1 img{inset:auto 0 0 0!important;width:100%!important;height:150px!important;object-fit:cover;object-position:100% 62%!important;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.upGrid .up:last-child:nth-child(odd){grid-column:1/-1!important}}</style></head>
 <body>
 
 
@@ -1901,8 +1906,8 @@ ${workStrip()}
 <path d="M82 78V63l50-29 50 29v15ZM77 64l55-30 55 30-55 6Z"/>
 <path d="m114 68 18-34 18 34M132 34V23M96 66v12m18-10v10m18-8v8m18-10v10m18-12v12M74 78l3-55 3 55Zm110 0 3-55 3 55ZM73 46h8m102 0h8M90 33h8m68 0h8"/>
 </g><path fill="#fffbee" d="M50 26q7 0 7-8 0 8 7 8-7 0-7 8 0-8-7-8M230 18q5 0 5-6 0 6 5 6-5 0-5 6 0-6-5-6"/></svg><b aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></b></button>
-<button type="button" aria-haspopup="dialog" aria-controls="waseemProfile" aria-label="View Waseem’s photo, Partner" onclick="document.getElementById('waseemProfile').showModal()"><span class="wPreview"><img data-photo="waseem" src="${photo('waseem')}" alt=""></span><span><strong>Waseem</strong><small>Partner</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></b></button>
-<button type="button" aria-haspopup="dialog" aria-controls="khalidProfile" aria-label="View Khalid Hussain’s photo, Partner" onclick="document.getElementById('khalidProfile').showModal()"><span class="wPreview"><img data-photo="khalid" src="${photo('khalid')}" alt=""></span><span><strong>Khalid Hussain</strong><small>Partner</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></b></button></div>
+<button type="button" aria-haspopup="dialog" aria-controls="waseemProfile" aria-label="View Waseem’s profile, Partner" onclick="document.getElementById('waseemProfile').showModal()"><span class="wPreview"><img data-photo="waseem" src="${photo('waseem')}" alt=""></span><span><strong>Waseem</strong><small>Partner</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></b></button>
+<button type="button" aria-haspopup="dialog" aria-controls="khalidProfile" aria-label="View Khalid Hussain’s profile, Partner" onclick="document.getElementById('khalidProfile').showModal()"><span class="wPreview"><img data-photo="khalid" src="${photo('khalid')}" alt=""></span><span><strong>Khalid Hussain</strong><small>Partner</small></span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></b></button></div>
 <dialog class="partnerProfile" id="ownerProfile" aria-labelledby="ownerName" onclick="if(event.target===this)this.close()"><button type="button" autofocus aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="ownerBody"><figure class="fportrait"><svg viewBox="0 0 550 380" aria-hidden="true" fill="none" stroke="#291b16" stroke-linejoin="round" stroke-width="2">
 <circle cx="429" cy="110" r="67" fill="#fff669"/><path d="M0 279l62-38 32 12 77-67 164 60 70-38 35 18 60-38 50 20v125H0" fill="#2B1C17" fill-opacity=".12" stroke="none"/>
 <path d="M0 308l64-29 40 10 58-40 154 51 119-36 40 9 75-34M31 322h490" stroke="#2B1C17" stroke-opacity=".45"/>
@@ -1911,16 +1916,20 @@ ${workStrip()}
 <p>Tell me what you’re working on. I’ll explain what’s due, prepare the paperwork and keep you updated, even if you’re managing your business from abroad.</p>
 <details><summary>Experience &amp; qualifications</summary><p>I’m pursuing the CMA qualification with ICMAP and training at Malik Mirza &amp; Co., Chartered Accountants, in Islamabad. My work there includes internal audit at Shangrila Resort in Skardu.</p><p>At Frosko, I support freelancers, companies and NGOs across Pakistan with bookkeeping, FBR, SECP and PSEB filings. I also build and maintain business websites.</p></details>
 <div class="storyLinks"><a class="btn" href="#contact-book" onclick="this.closest('dialog').close()">Book a meeting ${ARROW}</a><a href="mailto:${MAIL}?subject=Hello%20Shafique">Email me</a><a href="https://www.linkedin.com/in/syedshafiquehussainshah/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div></dialog>
-<dialog class="partnerProfile" id="waseemProfile" aria-labelledby="waseemName" onclick="if(event.target===this)this.close()"><button type="button" autofocus aria-label="Close" onclick="this.closest('dialog').close()">×</button><figure class="fportrait"><svg viewBox="0 0 550 380" aria-hidden="true" fill="none" stroke="#291b16" stroke-linejoin="round" stroke-width="2">
+<dialog class="partnerProfile" id="waseemProfile" aria-labelledby="waseemName" onclick="if(event.target===this)this.close()"><button type="button" autofocus aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="ownerBody"><figure class="fportrait"><svg viewBox="0 0 550 380" aria-hidden="true" fill="none" stroke="#291b16" stroke-linejoin="round" stroke-width="2">
 <circle cx="429" cy="110" r="67" fill="#fff669"/><path d="M0 279l62-38 32 12 77-67 164 60 70-38 35 18 60-38 50 20v125H0" fill="#2B1C17" fill-opacity=".12" stroke="none"/>
 <path d="M0 308l64-29 40 10 58-40 154 51 119-36 40 9 75-34M31 322h490" stroke="#2B1C17" stroke-opacity=".45"/>
 <path d="M44 322v-60l6-74 6 74v60m-15-72h18m-17 6h16M57 310l43-45 55 45zM67 311v11m12-11v11m14-11v11M424 322h83m-66 0v-23h14v23m16 0v-40h17v40"/>
-<path d="M98 106l-23-24m43 14-4-34m-26 67-36-5" stroke-width="5" stroke-linecap="round"/><path fill="#fffaf0" d="M469 32q0 25 22 26-22 1-22 26-1-25-22-26 21-1 22-26Z"/></svg><span class="partnerCrop"><img data-photo="waseem" src="${photo('waseem')}" alt="Waseem"></span><figcaption id="waseemName">Waseem<small>Partner · Frosko</small></figcaption></figure></dialog>
-<dialog class="partnerProfile" id="khalidProfile" aria-labelledby="khalidName" onclick="if(event.target===this)this.close()"><button type="button" autofocus aria-label="Close" onclick="this.closest('dialog').close()">×</button><figure class="fportrait"><svg viewBox="0 0 550 380" aria-hidden="true" fill="none" stroke="#291b16" stroke-linejoin="round" stroke-width="2">
+<path d="M98 106l-23-24m43 14-4-34m-26 67-36-5" stroke-width="5" stroke-linecap="round"/><path fill="#fffaf0" d="M469 32q0 25 22 26-22 1-22 26-1-25-22-26 21-1 22-26Z"/></svg><span class="partnerCrop"><img data-photo="waseem" src="${photo('waseem')}" alt="Waseem"></span><figcaption id="waseemName">Waseem<small>Partner · Frosko</small></figcaption></figure><div class="fstory"><p>I am Waseem, a Partner at Frosko and a CA Finalist with a background in Accounting &amp; Finance. My professional experience covers bookkeeping, financial management, auditing, and taxation.</p>
+<p>I enjoy working with businesses to simplify their accounting processes, strengthen financial records, and ensure effective financial management. I work with both local and international clients, focusing on accuracy, efficiency, and practical solutions.</p>
+<div class="storyLinks"><a class="btn" href="https://www.linkedin.com/in/waseem-waseem" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div></dialog>
+<dialog class="partnerProfile" id="khalidProfile" aria-labelledby="khalidName" onclick="if(event.target===this)this.close()"><button type="button" autofocus aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="ownerBody"><figure class="fportrait"><svg viewBox="0 0 550 380" aria-hidden="true" fill="none" stroke="#291b16" stroke-linejoin="round" stroke-width="2">
 <circle cx="429" cy="110" r="67" fill="#fff669"/><path d="M0 279l62-38 32 12 77-67 164 60 70-38 35 18 60-38 50 20v125H0" fill="#2B1C17" fill-opacity=".12" stroke="none"/>
 <path d="M0 308l64-29 40 10 58-40 154 51 119-36 40 9 75-34M31 322h490" stroke="#2B1C17" stroke-opacity=".45"/>
 <path d="M44 322v-60l6-74 6 74v60m-15-72h18m-17 6h16M57 310l43-45 55 45zM67 311v11m12-11v11m14-11v11M424 322h83m-66 0v-23h14v23m16 0v-40h17v40"/>
-<path d="M98 106l-23-24m43 14-4-34m-26 67-36-5" stroke-width="5" stroke-linecap="round"/><path fill="#fffaf0" d="M469 32q0 25 22 26-22 1-22 26-1-25-22-26 21-1 22-26Z"/></svg><span class="partnerCrop"><img data-photo="khalid" src="${photo('khalid')}" alt="Khalid Hussain"></span><figcaption id="khalidName">Khalid Hussain<small>Partner · Frosko</small></figcaption></figure></dialog>
+<path d="M98 106l-23-24m43 14-4-34m-26 67-36-5" stroke-width="5" stroke-linecap="round"/><path fill="#fffaf0" d="M469 32q0 25 22 26-22 1-22 26-1-25-22-26 21-1 22-26Z"/></svg><span class="partnerCrop"><img data-photo="khalid" src="${photo('khalid')}" alt="Khalid Hussain"></span><figcaption id="khalidName">Khalid Hussain<small>Partner · Frosko</small></figcaption></figure><div class="fstory"><p>I’m Khalid Hussain, a Partner at Frosko. After completing my BS in Accounting &amp; Finance, I am now studying for the ACCA qualification. I have two years of professional experience in accounting, bookkeeping, auditing and taxation.</p>
+<p>I work with local and international clients, helping them manage their accounts, prepare financial reports, handle tax returns and complete company filings. My goal is to make financial matters simple, transparent and hassle-free so you can focus on growing your business.</p>
+<div class="storyLinks"><a class="btn" href="https://www.linkedin.com/in/khalid-hussain-4693b9208" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></div></dialog>
 </section>
 
 ${latest()}
