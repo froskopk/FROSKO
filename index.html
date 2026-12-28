@@ -1443,7 +1443,16 @@ html:has(dialog[open]){overflow:hidden}
  #latest .lt{height:var(--closed-card)}#latest .lt.open{height:var(--open-card)}
 }
 @media(prefers-reduced-motion:reduce){#latest .lt,.logo,.menu{transition:none!important}}
-</style></head>
+</style><style>
+#froskoChat{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:clamp(16px,2vw,30px);z-index:40;width:52px;height:52px;display:grid;place-items:center;background:#005745;color:white;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 4px 15px #0003;opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .24s,transform .24s,visibility .24s}
+html:not(.menuActive) #froskoChat.shown{opacity:1;visibility:visible;transform:none}
+#froskoChat:focus-visible{outline:3px solid #eeb962;outline-offset:3px}
+#froskoChat span{display:none;position:absolute;right:calc(100% + 9px);white-space:nowrap;background:#004837;color:white;padding:8px 13px;border-radius:18px;font:500 14px/1.3 system-ui;pointer-events:none}
+@media(hover:hover) and (min-width:769px){#froskoChat:is(:hover,:focus-visible) span{display:block}}
+@media(max-width:768px){#froskoChat{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){#froskoChat{transition:none}}
+</style>
+</head>
 <body>
 
 
@@ -3062,4 +3071,24 @@ if(location.protocol==='file:'){
  onlineLinks(document);
  new MutationObserver(changes=>{for(const change of changes)if(change.addedNodes.length)onlineLinks(change.target)}).observe(document.body,{subtree:true,childList:true});
 }
-</script></body></html>
+</script><a id="froskoChat" href="https://wa.me/923307777014" target="_blank" rel="noopener noreferrer" aria-label="Chat with Frosko on WhatsApp">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M3 21l1.35-4.53A9.15 9.15 0 1 1 7.6 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M8 6.9q.9-.4 1.3.35l1.1 2.55q.15.4-.3.9l-.78.92q1.25 2.35 3.94 3.36l1.18-1.43q.28-.35.75-.14l2.42 1.15q.47.22.24 1.15c-.46 1.95-2.64 2.33-4.38 1.68-3.7-1.28-6.95-5.04-6.95-7.62Q6.52 7.9 8 6.9Z"/>
+</svg><span aria-hidden="true">Chat with us</span></a>
+<script>
+(()=>{
+ const link=document.getElementById('froskoChat');
+ const toggle=hero=>link.classList.toggle('shown',!hero||hero.getBoundingClientRect().bottom<=0);
+ const observer=new IntersectionObserver(entries=>toggle(document.getElementById('hero')));
+ function bind(){
+   observer.disconnect();
+   const hero=document.getElementById('hero');
+   if(hero)observer.observe(hero);
+   toggle(hero);
+ }
+ new MutationObserver(bind).observe(document.getElementById('app'),{childList:true});
+ bind();
+})();
+</script>
+</body></html>
