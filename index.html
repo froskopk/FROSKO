@@ -1698,7 +1698,7 @@ html:not(.menuActive) #froskoChat.shown{opacity:1;visibility:visible;transform:n
 <div class="storyLinks"><a class="btn" href="https://www.linkedin.com/in/khalid-hussain-4693b9208" target="_blank" rel="noopener">LinkedIn <svg class=ar aria-hidden=true viewBox=0,0,12,12><path d=M2,10L10,2M3.4,2H10V8.6></path></svg></a></div></div></div></dialog>
 </section>
 
-<section class="wkHome" id="business-match" aria-label="Frosko Business Match"><div class="w"><div class="froskoStrip"><div class="dkT"><h2>Frosko Business Match</h2><p>Which business structure fits you?</p><button class="nxB" type="button" aria-haspopup="dialog" aria-controls="bmDialog">Find my match <i><svg class="ar" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M3.4 2H10V8.6"/></svg></i></button></div>
+<section class="wkHome" id="business-match" aria-label="Frosko Business Match"><div class="w"><div class="froskoStrip"><div class="dkT"><h2>Frosko Business Match</h2><p>What business setup fits you?</p><button class="nxB" type="button" aria-haspopup="dialog" aria-controls="bmDialog">Find my match <i><svg class="ar" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M3.4 2H10V8.6"/></svg></i></button></div>
 <div class="dkP"><svg viewBox="0 0 720 322" aria-hidden="true" fill="none" stroke="#241710" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M45 195Q90 58 255 118T647 74" stroke="#fff5cd" stroke-dasharray="10 16"/>
 <path d="M90 322V168H302V322" fill="#f3ae60"/><path d="M109 322V215H166V322M188 216H282V293H188Z" fill="#fff9dd"/><path d="M224 228l-23 23m54-23-50 50" stroke="#74b7bd" stroke-width="9"/>
@@ -2372,7 +2372,7 @@ ${workStrip()}
 <div class="storyLinks"><a class="btn" href="https://www.linkedin.com/in/khalid-hussain-4693b9208" target="_blank" rel="noopener">LinkedIn <svg class=ar aria-hidden=true viewBox=0,0,12,12><path d=M2,10L10,2M3.4,2H10V8.6></path></svg></a></div></div></div></dialog>
 </section>
 
-<section class="wkHome" id="business-match" aria-label="Frosko Business Match"><div class="w"><div class="froskoStrip"><div class="dkT"><h2>Frosko Business Match</h2><p>Which business structure fits you?</p><button class="nxB" type="button" aria-haspopup="dialog" aria-controls="bmDialog">Find my match <i><svg class="ar" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M3.4 2H10V8.6"/></svg></i></button></div>
+<section class="wkHome" id="business-match" aria-label="Frosko Business Match"><div class="w"><div class="froskoStrip"><div class="dkT"><h2>Frosko Business Match</h2><p>What business setup fits you?</p><button class="nxB" type="button" aria-haspopup="dialog" aria-controls="bmDialog">Find my match <i><svg class="ar" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M3.4 2H10V8.6"/></svg></i></button></div>
 <div class="dkP"><svg viewBox="0 0 720 322" aria-hidden="true" fill="none" stroke="#241710" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M45 195Q90 58 255 118T647 74" stroke="#fff5cd" stroke-dasharray="10 16"/>
 <path d="M90 322V168H302V322" fill="#f3ae60"/><path d="M109 322V215H166V322M188 216H282V293H188Z" fill="#fff9dd"/><path d="M224 228l-23 23m54-23-50 50" stroke="#74b7bd" stroke-width="9"/>
@@ -3259,28 +3259,21 @@ if(location.protocol==='file:'){
 (()=>{
 const d=document.getElementById('bmDialog'),panel=d.querySelector('div');
 const questions={
-owners:['Who will own the business on day one?','Think about who gets a share of the business if you sell it.','Just me','Two or more of us','Someone is putting in money, but I’m unsure'],
-money:['What have you promised the person providing money?','Paying someone back and giving them ownership lead to different choices.','I’ll repay a loan. They won’t own a share.','They will own part of the business.','We haven’t agreed on that yet.'],
-kind:['How will you earn your first Rs 100,000?','Choose the closest example, even if you already have customers.','Freelance work or client services','Selling goods in a shop or online','Making products in a workshop or factory','Food, healthcare or another licensed activity','A mix of activities or something else'],
-deal:['What would a customer need before giving you a contract?','Check the exact wording if you have a tender or vendor form.','A normal invoice or an NTN','They specifically require an incorporated company','They require a private company with multiple owners','I haven’t been asked yet'],
-plan:['If you need more money next year, what will you do?','Choose what you realistically expect to happen.','Use savings or reinvest profits','Borrow and repay the money','Offer shares to an outside investor','I don’t have a funding plan yet'],
-terms:['How will the owners split profits and decisions?','Think about what happens if one person works full time and another only funds the business.','We want shares and voting rights','We want a flexible profit-sharing agreement','We still need to agree'],
-risk:['What could leave you owing money if sales stopped?','Consider commitments you would still have to pay for.','Very little. I’m paid as I go.','Stock bought on credit, rent or staff costs','Customer claims or large project contracts','I’ve been asked to give a personal guarantee','I’m unsure how much I could owe'],
-priority:['Which trade-off feels right to you?','A separate entity usually means extra paperwork each year.','Keep paperwork low, even if I’m personally liable','Separate business liabilities where possible','I’d like help weighing the two'],
-base:['Where will the business operate from?','This helps build your document checklist.','My home or a family property','A rented shop, office or workshop','Premises I own','I haven’t arranged an address yet'],
-city:['Where will you register the firm?','Local firm registration and stamp charges vary.','Islamabad Capital Territory','Multan, Punjab','Another district or still deciding'],
-capital:['How much share capital do you want to authorise?','This is the ceiling for shares the company can issue. It is different from sales or the cash in your bank.','Rs 100,000 or less','Rs 500,000','Rs 1,000,000','Another amount or I’m not sure']
+owners:['Who will own the business?','You can start alone even if someone helps you.','Just me','Someone else will join me','We haven’t decided yet'],
+money:['What will the other person get?','Someone can put in money and also own part of the business.','I’ll repay them. They won’t own a share.','They’ll own a share and take part in profits.','We haven’t agreed yet'],
+risk:['How important is protecting your personal savings?','Imagine the business cannot pay a supplier. Would you want to limit the risk to your own money?','I accept the risk of paying personally','I want to protect my savings where possible','I’m not sure yet'],
+priority:['Which setup would you prefer?','A separate business usually means more records and yearly paperwork.','Keep paperwork simple','A separate business, even with extra paperwork','Help me compare'],
+plan:['Might you offer a new investor part of the business?','Think about someone putting in money in exchange for ownership later.','No, I plan to keep the current owners','Yes, I may offer them a share','I haven’t thought about it yet'],
+terms:['How would you split the profit?','For example, one person may put in more money while another does more of the work.','In proportion to the money each person puts in','We’ll agree on our own split','We haven’t decided yet'],
+kind:['How will you reach customers?','For example, you might take orders online and also serve people in a shop.','Online only','In person only','Both online and in person','I’m still figuring it out']
 };
 const titles=['Sole Proprietorship','Partnership (AOP)','Limited Liability Partnership (LLP)','Single Member Company (SMC)','Private Limited Company'];
 let answers={};
 function route(a){
-const unknown=a.owners===2&&a.money===2;
-const many=a.owners===1||a.owners===2&&a.money===1;
-const company=a.deal===1||a.deal===2||a.plan===2||many&&a.terms===0;
-const separate=a.priority===1||a.priority===2&&a.risk!==0;
-const id=many?(company?4:separate?2:1):(company||separate?3:0);
-const path=['owners',...(a.owners===2?['money']:[]),'kind','deal','plan',...(many?['terms']:[]),'risk','priority','base'];
-if(!unknown&&path.every(k=>k in a)){if(id===1)path.push('city');if(id>=3)path.push('capital')}
+const unknown=a.owners!==0&&a.money===2,many=a.owners!==0&&a.money===1;
+const company=a.plan===1,separate=a.priority===1||a.risk!==0;
+const id=many?(company&&a.terms!==1?4:separate||company?2:1):(company||separate?3:0);
+const path=['owners',...(a.owners===0?[]:['money']),'risk','priority','plan',...(many?['terms']:[]),'kind'];
 return {unknown,many,company,id,path};
 }
 const src=(href,label)=>'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
@@ -3289,10 +3282,10 @@ const secp=src('https://www.secp.gov.pk/company-formation/fee-calculator/company
 const list=(title,items,open=false)=>'<details '+(open?'open':'')+'><summary>'+title+'</summary><ul>'+items.filter(Boolean).map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
 function result(a){
 const {unknown,many,id}=route(a),co=id>=3,llp=id===2,firm=id===1,sole=id===0;
-const activity=['client services','selling goods','manufacturing','a licensed activity','a mixed business'][a.kind];
-const place=['Confirm that your home address is acceptable. Get occupancy evidence and the owner’s permission where needed.','Keep the tenancy agreement and the landlord’s consent if required.','Keep the ownership papers for the business address.','Arrange an address and proof of occupancy before filing.'][a.base];
-const sector=['Check provincial or ICT tax on services. Keep contracts and bank receipts, especially for overseas clients.','Check sales tax and online marketplace rules. Keep purchase invoices, sales records and platform statements.','Check factory, safety and environmental approvals and sales tax registration before production.','Confirm the licence, permitted ownership and any regulator approval before choosing a structure.','Check each activity separately for licensing and sales tax.'][a.kind];
-const warn=[null,'Check lease and supplier terms before signing. A simple setup may leave personal assets exposed.','Review liability clauses and insurance before accepting large contracts.','A personal guarantee can leave you personally responsible even with a company or LLP.','List unpaid commitments and possible claims before deciding.'][a.risk];
+const activity=['an online business','an in-person business','a business serving customers online and in person','a business still in planning'][a.kind];
+const place='Prepare proof of your business address, such as a lease or ownership record.';
+const sector=['Keep online order and payment records.','Keep receipts for in-person sales.','Record online and in-person sales together. Count each order once, even if customers pay at pickup.','Decide how to record each sale and payment.'][a.kind]+' Check permits and taxes for what you sell and where you operate.';
+const warn=!unknown&&(co||llp)?'You can still be responsible for a loan you personally guarantee or for your own wrongdoing.':'Review debts and personal guarantees before signing.';
 const docs=['CNICs of the relevant owners and applicants, active mobile numbers and email addresses.',place,'For FBR business registration, keep a paid utility bill for the premises dated within the last three months.'];
 const annual=['Keep invoices, expense evidence and bank records. Reconcile accounts at year end.',sector,'Check sales tax, payroll and withholding duties separately. Some filings are monthly or quarterly.'];
 let title,why,price,basis,alt,source=fbr,fees=[],review=[];
@@ -3300,7 +3293,7 @@ if(unknown){
  title='Agree on ownership first';
  why='A loan and an ownership contribution can look similar at the start. Decide whether the funder must be repaid even if the business makes a loss.';
  alt='If it is a loan, compare a sole proprietorship with an SMC. If they own a share, compare a partnership, LLP and private company.';
- price='Depends on the agreement';basis='No reliable total until you confirm who owns the business.';
+ price='Depends on the agreement';basis='Confirm who will own the business before estimating fees.';
  docs.unshift('Write down repayment, ownership, decision rights and how either person can leave. Have the agreement reviewed.');
  fees.push('A sole proprietor has no SECP incorporation fee. For joint ownership, firm fees depend on the district. An LLP has an online SECP fee example of Rs 1,100.','Select the agreed arrangement using Back or Start again for the applicable estimate.');
  annual.unshift('Confirm who files the return. An individual reports their business income, while a separate entity may have its own tax and regulatory filings.');
@@ -3308,19 +3301,22 @@ if(unknown){
  title=titles[id];
  why=['You are the only owner and do not need shares or company registration for your current plans. You remain personally responsible for business debts.','You want to run the business together without issuing shares. Partners can face personal liability for firm debts.','You have co-owners and want a partnership structure with a degree of liability protection. An LLP agreement can set out your roles and profit shares.','You have one owner. An SMC lets you incorporate without adding a second shareholder.','You have multiple owners. A private company records their stakes as shares and can accommodate changes in ownership.'][id];
  alt=['Consider an SMC if contracts or financial exposure increase.','Compare an LLP before accepting personal exposure for other partners’ actions.','Consider a private company if future investors require shares.','Compare a sole proprietorship if your contracts permit it and you accept personal liability.','Compare an LLP if customers accept it and you prefer a partnership agreement to shares.'][id];
- if(a.deal===2&&!many){title='Your contract needs another owner';why='An SMC has one shareholder, so it cannot meet the multiple-owner condition you selected. Ask the buyer whether it will accept an SMC before paying fees.';alt='If a genuine co-owner joins, review a private limited company. The checklist below is for an SMC only if the buyer accepts it.'}
- if(a.deal===1)review.push('Get written confirmation of the company type your customer accepts. An NTN alone does not confirm incorporation.');
- if(a.plan===2)review.push(many?'Agree on investor voting rights and how issuing shares will affect existing owners.':'Plan a conversion to a multi-member company before bringing in another shareholder.');
- if(a.plan===1||a.money===0)review.push('Document repayment terms and any security. A loan by itself does not make the lender an owner.');
+ if(llp&&a.terms===1)why='You want to own the business together and agree on your own profit split. An LLP is legally separate from its partners. You can write the split into your LLP agreement.';
+ if(many&&a.terms===0)review.push('Write down each contribution and the matching profit percentage.');
+ if(many&&a.terms===1)docs.unshift('Write down the agreed profit split, how you share losses and who can make decisions.');
+ if(a.plan===1)review.push(many?'Compare a private company if an investor wants shares.':'Review the structure before adding a second owner.');
+ if(a.money===0)review.push('Record the loan amount and repayment terms.');
+ if(a.risk===2)review.push('Compare personal exposure with the cost of extra filings before deciding.');
+ review.push('Check whether a customer or tender requires a particular company type.');
  if(many&&a.terms===2)review.push('Agree on contributions, profit shares, decision rights and exit terms before registration.');
- if(a.priority===0&&(co||llp))review.push('Your contract or share plans take priority over low paperwork. Budget for annual record keeping and filings.');
+ if(a.priority===0&&(co||llp))review.push('Allow for extra paperwork with this setup. Budget for annual record keeping and filings.');
  if(sole){
  price='Rs 0 in SECP fees';basis='No company incorporation. Local permits and other registrations may cost extra.';
  fees.push('Check your existing Iris registration before applying. Budget separately for local trade permits and sector approvals.');
  docs.push('Personal bank account maintenance certificate, a SIM in your own name and your business activity and address details.');
  annual.unshift('Review your individual income tax filing duty each year. Report business income and reconcile your wealth statement where required.','No SECP company annual return for a sole proprietorship.');
  }else if(firm){
- const city=a.city;
+ const city=2;
  price=['Rs 2,005','Rs 3,000','Rs 2,005–3,000 in two examples'][city];
  basis=['Islamabad example for firm registration and stamp papers.','Multan example for registration and the deed stamp.','Islamabad and Multan examples only. Your district may charge differently.'][city];
  if(city!==1)fees.push('Islamabad • Rs 1,000 filing + Rs 1,000 deed stamp + Rs 5 affidavit stamp. '+src('https://ictadministration.gov.pk/firm-registration/','ICT Administration'));
@@ -3333,24 +3329,24 @@ if(unknown){
  docs.push('Proposed LLP names, designated partner details and consents, registered address and filing authority signed by the partners.','Executed, witnessed and notarised LLP agreement, attested copy and partner contributions. Confirm applicable stamp duty.');
  annual.unshift('Prepare annual financial statements and obtain required partner approvals. Check applicable audit and SECP filing duties.','Review the LLP’s income tax return, beneficial ownership records and any changes in partners or registered office.');
  }else{
- const blocks=[0,4,9,0][a.capital],amount=6050+847*blocks;
+ const blocks=0,amount=6050;
  const format=x=>'Rs '+x.toLocaleString('en-US');
- price=format(amount+1000)+' reference';basis=(a.capital===3?'Illustration only, assuming Rs 100,000':a.capital===0?'Up to Rs 100,000':format([0,500000,1000000][a.capital]))+' authorised capital • November 2025 online fee schedule. Current charges may be higher.';
+ price=format(amount+1000)+' reference';basis='Illustration only, assuming Rs 100,000 authorised capital • November 2025 online fee schedule. Current charges may be higher.';
  fees.push('Online incorporation '+format(amount)+' plus Rs 1,000 name reservation. '+(blocks?'Includes '+blocks+' additional Rs 100,000 blocks at Rs 847 each.':'The first Rs 100,000 is included.'),'The schedule provides for fee increases. Check the current capital fee with the '+secp+' and confirm other charges in eZfile before paying.',src('https://www.secp.gov.pk/document/updated-seventh-schedule-of-companies-act-2017-as-on-10-november-2025/?wpdmdl=63201','SECP fee schedule'));
  docs.push('Proposed name, business activities, office address, director and subscriber IDs, share allocation and capital details.','Memorandum and articles of association, incorporation application and any sector approval.',id===3?'Eligible nominee details and ID copy for the SMC.':'Confirm director consents and the share split between subscribers.','For tax registration, keep the incorporation certificate, bank certificate and principal officer authorisation ready.');
  annual.unshift('Prepare financial statements and the company income tax return. Check audit and accounts filing requirements against your company category.',id===3?'Document decisions of the sole member and review nominee details.':'Plan the annual general meeting as applicable and keep minutes and shareholder records.','Check the SECP annual return. A no-change exemption may apply. Review beneficial ownership records and report relevant changes separately. '+src('https://www.secp.gov.pk/company-formation/running-a-company/annual-returns/','SECP annual returns'));
  }
 }
 fees.push('Professional fees are quoted separately. Excludes any unlisted stamps, licences, notarisation, bank charges and ongoing compliance costs.');
-docs.push(fbr);
+docs.push(fbr);if(llp)review.push(src('https://www.secp.gov.pk/document/limited-liability-partnership-act-2017/?wpdmdl=28151','SECP • LLP Act, sections 12 and 15–17'));
 const msg='Hello Frosko, I’m planning '+activity+'. My Business Match result is “'+title+'”. Can you confirm the documents, current government charges and your professional fee?';
 const url=new URL(document.getElementById('froskoChat').href);url.searchParams.set('text',msg);
-return '<small>Pakistan • '+activity+'</small><h2 id="bmTitle" tabindex="-1">'+title+'</h2><p>'+why+'</p>'+(warn?'<p><b style="display:block">Risk to check</b>'+warn+'</p>':'')+'<div class="bmCost"><small>Estimated registration cost</small><strong>'+price+'</strong><small>'+basis+' Professional fees excluded.</small></div>'+list('Cost breakdown',fees)+list('Required documents',docs,true)+list('Annual compliance requirements',annual)+list('Before you decide',[...review,alt,'This is planning guidance for a local, for-profit business. Confirm current fees, tax status and any sector or foreign ownership rules before filing.'])+'<a href="'+url.href+'" target="_blank" rel="noopener noreferrer">Discuss my match on WhatsApp ↗</a><small>Opens a draft with your activity and result. Your other answers stay here.</small>';
+return '<small>Pakistan • '+activity+'</small><h2 id="bmTitle" tabindex="-1">'+title+'</h2><p>'+why+'</p>'+(unknown?'':'<p><b>First step</b> '+(many?'Write down what each person contributes, how you split profits and who makes decisions.':'List what you sell, your business address and any payments you would still owe if sales stopped.')+'</p>')+(warn?'<p><b style="display:block">What to watch for</b>'+warn+'</p>':'')+'<div class="bmCost"><small>Estimated registration cost</small><strong>'+price+'</strong><small>'+basis+' Professional fees excluded.</small></div>'+list('Cost breakdown',fees)+list('Required documents',docs,true)+list('What to check each year',annual)+list('Before you decide',[...review,alt,'This is planning guidance for a local, for-profit business. Confirm current fees, tax status and any sector or foreign ownership rules before filing.'])+'<a href="'+url.href+'" target="_blank" rel="noopener noreferrer">Discuss my match on WhatsApp ↗</a><small>Opens a draft with your activity and result. Your other answers stay here.</small>';
 }
 function render(){
 const {path}=route(answers),i=path.findIndex(k=>!(k in answers)),done=i<0;
 const key=path[i],q=questions[key];
-panel.innerHTML='<progress aria-label="Progress" max="100" value="'+(done?100:Math.round(90*(i+1)/(path.length+(path.includes("capital")||path.includes("city")?0:1))))+'"></progress>'+(done?result(answers):'<small>Question '+(i+1)+' • '+['Ownership','Your business','Your plans','Risk','Registration'][['owners','money'].includes(key)?0:['kind','deal'].includes(key)?1:['plan','terms'].includes(key)?2:['risk','priority'].includes(key)?3:4]+'</small><h2 id="bmTitle" tabindex="-1">'+q[0]+'</h2><p class="bmHint">'+q[1]+'</p>'+q.slice(2).map((v,j)=>'<button type="button" data-option="'+j+'">'+v+'</button>').join(''))+'<div class="bmReset">'+(i!==0?'<button type="button" class="bmBack">← Back</button>':'')+(done?'<button type="button" class="bmBack" data-reset>Start again</button>':'')+'</div>';
+panel.innerHTML='<progress aria-label="Progress" max="100" value="'+(done?100:Math.round(100*(i+1)/(path.length+1)))+'"></progress>'+(done?result(answers):'<small>Question '+(i+1)+' • '+['Ownership','Your business','Your plans','Risk','Registration'][['owners','money'].includes(key)?0:key==='kind'?1:['plan','terms'].includes(key)?2:['risk','priority'].includes(key)?3:4]+'</small><h2 id="bmTitle" tabindex="-1">'+q[0]+'</h2><p class="bmHint">'+q[1]+'</p>'+q.slice(2).map((v,j)=>'<button type="button" data-option="'+j+'">'+v+'</button>').join(''))+'<div class="bmReset">'+(i!==0?'<button type="button" class="bmBack">← Back</button>':'')+(done?'<button type="button" class="bmBack" data-reset>Start again</button>':'')+'</div>';
 panel.querySelector('h2').focus({preventScroll:true});d.scrollTop=0;
 }
 document.addEventListener('click',e=>{if(e.target.closest('#business-match .froskoStrip')){answers={};d.showModal();render()}});
